@@ -632,17 +632,23 @@ def fetch_together_pricing():
         table = match.group(0)
         if "HGX" not in table:
             continue
-        # Belt and braces: the table must also sit under "GPU Clusters", not
-        # "Dedicated Inference", in case the latter ever grows a header row.
-        pre = preceding_text(match.start())
-        cluster_at = pre.rfind("gpu cluster")
-        dedicated_at = pre.rfind("dedicated inference")
-        if cluster_at < 0 or cluster_at < dedicated_at:
-            continue
         labels, rows = html_table_by_header(table)
         od_col = next((l for l in labels
                        if _re.sub(r"[^a-z]", "", l.split("|")[0].lower()) == "ondemand"), None)
         if od_col is None or not labels:
+            continue
+        # Belt and braces: the table must be the GPU Clusters one, not
+        # Dedicated Inference, in case the latter ever grows a header row.
+        # Either it sits under a "GPU Clusters" heading, or it carries a
+        # Preemptible column, which only the cluster table has. The column test
+        # was added in Dec 2026, when a promo banner pushed the heading out of
+        # the 2,000-character window and the scraper went stale for ten days.
+        pre = preceding_text(match.start())
+        cluster_at = pre.rfind("gpu cluster")
+        dedicated_at = pre.rfind("dedicated inference")
+        under_clusters = cluster_at >= 0 and cluster_at > dedicated_at
+        has_preemptible = any(l.lower().startswith("preemptible") for l in labels)
+        if not (under_clusters or has_preemptible):
             continue
         for row in rows:
             name = row.get(labels[0], "")
