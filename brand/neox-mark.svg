@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="NeoX"><title>NeoX</title>
+<defs><clipPath id="d"><polygon points="10,8 27,8 90,94 73,94"/></clipPath></defs>
+<rect x="10" y="8" width="14" height="70" fill="#F2EFE9"/>
+<rect x="76" y="24" width="14" height="70" fill="#F2EFE9"/>
+<polygon points="10,8 27,8 90,94 73,94" fill="#D4D0D0"/>
+<polygon points="10,8 24,27.1 24,37" fill="#86808E"/>
+<polygon points="90,94 76,74.9 76,65" fill="#86808E"/>
+<g clip-path="url(#d)"><polygon points="33,81 49,81 79,27 63,27" fill="#8D8794"/></g>
+<polygon points="27,78 43,78 73,24 57,24" fill="#1A1033" stroke="#1A1033" stroke-width="4"/>
+<polygon points="27,78 43,78 73,24 57,24" fill="#A78BFA"/>
+<polygon points="57,24 73,24 71.3,27 55.3,27" fill="#C6B4FC"/>
+</svg>

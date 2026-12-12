@@ -3,51 +3,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HyperFusion — GPU Market Intelligence</title>
+<title>NeoX — GPU Market Intelligence</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="favicon.png">
 <link rel="apple-touch-icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
 <style>
 :root {
-  --bg-0: #000000;
-  --bg-1: #0a0a0a;
-  --bg-2: #111111;
-  --bg-3: #161616;
-  --bg-4: #1c1c1c;
-  --bg-hover: #222222;
-  --border-0: rgba(255,255,255,0.08);
-  --border-1: rgba(255,255,255,0.12);
-  --border-2: rgba(255,255,255,0.20);
-  --text-0: #ffffff;
-  --text-1: rgba(255,255,255,0.9);
-  --text-2: rgba(255,255,255,0.55);
-  --text-3: rgba(255,255,255,0.35);
-  --blue: #4e8ff7;
-  --blue-dim: rgba(78,143,247,0.12);
-  --cyan: #00F7FF;
-  --cyan-dim: rgba(0,247,255,0.10);
+  --bg-0: #140C29;
+  --bg-1: #1A1033;
+  --bg-2: #1F143D;
+  --bg-3: #251A47;
+  --bg-4: #2C2052;
+  --bg-hover: #33265C;
+  --border-0: rgba(198,180,252,0.09);
+  --border-1: rgba(198,180,252,0.14);
+  --border-2: rgba(198,180,252,0.24);
+  --text-0: #F2EFE9;
+  --text-1: rgba(242,239,233,0.9);
+  --text-2: rgba(242,239,233,0.6);
+  --text-3: rgba(242,239,233,0.4);
+  --blue: #C6B4FC;
+  --blue-dim: rgba(198,180,252,0.12);
+  --cyan: #A78BFA;
+  --cyan-dim: rgba(167,139,250,0.10);
   --green: #3ecf8e;
   --green-dim: rgba(62,207,142,0.10);
   --red: #ef6461;
   --red-dim: rgba(239,100,97,0.10);
   --amber: #f0b429;
   --amber-dim: rgba(240,180,41,0.10);
-  --purple: #F726FF;
-  --purple-dim: rgba(247,38,255,0.12);
+  --purple: #E879F9;
+  --purple-dim: rgba(232,121,249,0.12);
   --orange: #fb923c;
   --orange-dim: rgba(251,146,60,0.10);
-  --pink: #F726FF;
+  --pink: #E879F9;
   --mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', Consolas, monospace;
   --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --radius: 10px;
   --radius-sm: 5px;
-  --shadow: 0 1px 3px rgba(0,0,0,0.4), 0 4px 12px rgba(0,0,0,0.2);
-  --shadow-lg: 0 4px 20px rgba(0,0,0,0.5);
+  --shadow: 0 1px 3px rgba(8,4,20,0.45), 0 4px 12px rgba(8,4,20,0.25);
+  --shadow-lg: 0 4px 20px rgba(8,4,20,0.55);
 }
 
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -101,11 +102,12 @@ body {
   line-height: 1.15;
 }
 .topbar-title {
-  font-family: var(--sans);
-  font-size: 11.5px;
+  font-family: 'Archivo', var(--sans);
+  font-stretch: 112%;
+  font-size: 15px;
   font-weight: 800;
-  color: var(--cyan);
-  letter-spacing: 1.5px;
+  color: var(--text-0);
+  letter-spacing: -0.01em;
   white-space: nowrap;
 }
 .topbar-subtitle {
@@ -232,11 +234,11 @@ body {
   font-family: var(--sans);
   position: relative;
 }
-.nav-item:hover { color: var(--text-1); background: rgba(0,247,255,0.04); }
+.nav-item:hover { color: var(--text-1); background: rgba(167,139,250,0.04); }
 .nav-item.active {
   color: var(--cyan);
   border-bottom-color: var(--cyan);
-  background: rgba(0,247,255,0.06);
+  background: rgba(167,139,250,0.06);
 }
 .nav-item.active::after {
   content: '';
@@ -643,7 +645,7 @@ body {
 }
 .dt tbody td.r { text-align: right; font-variant-numeric: tabular-nums; }
 .dt tbody tr:hover { background: var(--bg-hover); }
-.dt tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+.dt tbody tr:nth-child(even) { background: rgba(242,239,233,0.02); }
 
 /* ─── PRICE GRID ─── */
 .pg-cloud-hdr { background: rgba(59,130,246,0.12); color: var(--blue); font-weight: 700; text-align: center; font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; }
@@ -706,18 +708,18 @@ body {
   font-weight: 600;
   border: 1.5px solid var(--cyan);
   color: var(--cyan);
-  background: rgba(0,247,255,0.06);
+  background: rgba(167,139,250,0.06);
   min-width: 180px;
   letter-spacing: 0.3px;
 }
-.trend-gpu-sel:focus { border-color: var(--magenta); box-shadow: 0 0 8px rgba(247,38,255,0.25); }
+.trend-gpu-sel:focus { border-color: var(--magenta); box-shadow: 0 0 8px rgba(232,121,249,0.25); }
 .decay-stats { display:flex; gap:16px; flex-wrap:wrap; }
 .decay-stat { font-family:var(--mono); font-size:11px; color:var(--text-2); }
 .decay-stat b { color:var(--text-0); font-size:13px; display:block; margin-top:2px; }
 .decay-stat .decay-tag { display:inline-block; padding:2px 7px; border-radius:3px; font-size:9px; font-weight:700; letter-spacing:0.4px; margin-top:3px; }
 .decay-tag.accel { background:rgba(255,61,87,0.15); color:var(--red); }
-.decay-tag.decel { background:rgba(0,247,255,0.12); color:var(--cyan); }
-.decay-tag.linear { background:rgba(255,255,255,0.08); color:var(--text-2); }
+.decay-tag.decel { background:rgba(167,139,250,0.12); color:var(--cyan); }
+.decay-tag.linear { background:rgba(242,239,233,0.08); color:var(--text-2); }
 /* TCO Sliders */
 .tco-sliders { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:16px; }
 .tco-slider-group { display:flex; flex-direction:column; gap:4px; }
@@ -728,10 +730,10 @@ body {
 .tco-range::-moz-range-thumb { width:16px; height:16px; border-radius:50%; background:var(--cyan); border:2px solid var(--bg-2); cursor:pointer; }
 .tco-slider-range { display:flex; justify-content:space-between; font-size:9px; color:var(--text-3); font-family:var(--mono); }
 .tco-preset-btn { padding:6px 14px; font-family:var(--mono); font-size:11px; font-weight:700; letter-spacing:0.3px;
-  background:rgba(0,247,255,0.1); border:1.5px solid var(--cyan); color:var(--cyan); border-radius:5px; cursor:pointer; transition:all 0.15s; white-space:nowrap;
-  box-shadow:0 0 8px rgba(0,247,255,0.1); }
+  background:rgba(167,139,250,0.1); border:1.5px solid var(--cyan); color:var(--cyan); border-radius:5px; cursor:pointer; transition:all 0.15s; white-space:nowrap;
+  box-shadow:0 0 8px rgba(167,139,250,0.1); }
 .tco-preset-btn::before { content:'\u25C9 '; font-size:9px; }
-.tco-preset-btn:hover { background:rgba(0,247,255,0.22); box-shadow:0 0 14px rgba(0,247,255,0.25); transform:translateY(-1px); }
+.tco-preset-btn:hover { background:rgba(167,139,250,0.22); box-shadow:0 0 14px rgba(167,139,250,0.25); transform:translateY(-1px); }
 .tco-preset-btn:active { transform:translateY(0); }
 .tco-preset-btn.active { background:var(--cyan); color:var(--bg-0); }
 
@@ -772,7 +774,7 @@ body {
   color: var(--bg-0);
   font-weight: 700;
 }
-.btn-primary:hover { background: #00dce6; }
+.btn-primary:hover { background: #C6B4FC; }
 .btn-accent {
   background: var(--orange);
   border-color: var(--orange);
@@ -1018,7 +1020,7 @@ body {
 
 .sig-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
 .sig-card { background: var(--bg-3); border: 1px solid var(--border-0); border-radius: 8px; padding: 11px 13px; position: relative; }
-.sig-card.watched { border-color: rgba(0,247,255,0.35); }
+.sig-card.watched { border-color: rgba(167,139,250,0.35); }
 .sig-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 7px; }
 .sig-name { font-weight: 700; color: var(--text-0); font-size: 13px; }
 .sig-reasons { font-size: 10.5px; color: var(--text-2); line-height: 1.5; margin: 0; padding: 0; list-style: none; }
@@ -1026,7 +1028,7 @@ body {
 .sig-badge { display: inline-block; font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: .06em; padding: 2px 7px; border-radius: 3px; }
 .sig-tightening { background: var(--red-dim); color: var(--red); }
 .sig-loosening { background: var(--green-dim); color: var(--green); }
-.sig-stable { background: rgba(255,255,255,0.06); color: var(--text-2); }
+.sig-stable { background: rgba(242,239,233,0.06); color: var(--text-2); }
 .sig-insufficient { background: transparent; color: var(--text-3); border: 1px dashed var(--border-1); }
 .star-btn { background: none; border: none; cursor: pointer; font-size: 15px; line-height: 1; color: var(--text-3); padding: 0 2px; }
 .star-btn.on { color: var(--cyan); }
@@ -1051,7 +1053,7 @@ body {
 .st-available { background: var(--green-dim); color: var(--green); }
 .st-limited { background: var(--amber-dim); color: var(--amber); }
 .st-sold_out { background: var(--red-dim); color: var(--red); }
-.st-unknown { background: rgba(255,255,255,0.05); color: var(--text-3); }
+.st-unknown { background: rgba(242,239,233,0.05); color: var(--text-3); }
 .st-announced { background: var(--blue-dim); color: var(--blue); }
 .st-construction { background: var(--amber-dim); color: var(--amber); }
 .st-energized { background: var(--green-dim); color: var(--green); }
@@ -1061,7 +1063,7 @@ body {
 .fresh-ok { background: var(--green-dim); color: var(--green); }
 .fresh-warn { background: var(--amber-dim); color: var(--amber); }
 .fresh-bad { background: var(--red-dim); color: var(--red); }
-.fresh-none { background: rgba(255,255,255,0.05); color: var(--text-3); }
+.fresh-none { background: rgba(242,239,233,0.05); color: var(--text-3); }
 .card-hd-tools { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
 .csv-btn { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .05em; padding: 2px 7px; border-radius: 3px; border: 1px solid var(--border-1); background: transparent; color: var(--text-3); cursor: pointer; }
 .csv-btn:hover { color: var(--cyan); border-color: var(--cyan); }
@@ -1094,8 +1096,8 @@ body {
 .tb-od{background:var(--blue-dim);color:var(--blue);}
 .tb-commit{background:var(--amber-dim);color:var(--amber);}
 .tb-spot{background:rgba(62,207,142,.14);color:var(--green);}
-.tb-cluster{background:rgba(247,38,255,.12);color:#F726FF;}
-.tb-ro{background:rgba(138,149,166,.16);color:#8a95a6;}
+.tb-cluster{background:rgba(232,121,249,.12);color:#E879F9;}
+.tb-ro{background:rgba(134,128,142,.16);color:#86808E;}
 .term-chip{cursor:pointer;font-family:var(--mono);font-size:10.5px;padding:4px 10px;border:1px solid var(--border-0);border-radius:12px;color:var(--text-2);background:transparent;}
 .term-chip.active{border-color:var(--cyan);color:var(--cyan);}
 .term-cell{font-family:var(--mono);font-size:11px;line-height:1.35;}
@@ -1113,8 +1115,8 @@ const CACHE_KEY = new Date().toISOString().slice(0, 13).replace(/[-T]/g, '');
 async function loadExternalData() {
   const loadingDiv = document.createElement('div');
   loadingDiv.id = 'data-loading-indicator';
-  loadingDiv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-0,#0f1720);color:var(--text-1,#c8cdd6);font-family:Inter,sans-serif;z-index:99999;flex-direction:column;gap:16px;';
-  loadingDiv.innerHTML = '<div style="width:40px;height:40px;border:3px solid rgba(78,143,247,0.2);border-top-color:#4e8ff7;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="font-size:14px;">Loading dashboard data&hellip;</div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>';
+  loadingDiv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-0,#140C29);color:var(--text-1,#c8cdd6);font-family:Inter,sans-serif;z-index:99999;flex-direction:column;gap:16px;';
+  loadingDiv.innerHTML = '<div style="width:40px;height:40px;border:3px solid rgba(198,180,252,0.2);border-top-color:#C6B4FC;border-radius:50%;animation:spin 0.8s linear infinite;"></div><div style="font-size:14px;">Loading dashboard data&hellip;</div><style>@keyframes spin{to{transform:rotate(360deg)}}</style>';
   document.addEventListener('DOMContentLoaded', () => {
     if (!EMBEDDED_DATA) document.body.appendChild(loadingDiv);
   });
@@ -1142,8 +1144,8 @@ async function loadExternalData() {
   } catch (err) {
     console.error('Data loading error:', err);
     const errorDiv = document.createElement('div');
-    errorDiv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-0,#0f1720);color:var(--red,#ef6461);font-family:Inter,sans-serif;z-index:99999;flex-direction:column;gap:12px;padding:40px;text-align:center;';
-    errorDiv.innerHTML = '<div style="font-size:18px;font-weight:600;">Failed to Load Dashboard Data</div><div style="font-size:13px;color:var(--text-2,#8a95a6);max-width:400px;">' + err.message + '</div><button onclick="location.reload()" style="margin-top:8px;padding:8px 20px;background:var(--blue,#4e8ff7);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;">Retry</button>';
+    errorDiv.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--bg-0,#140C29);color:var(--red,#ef6461);font-family:Inter,sans-serif;z-index:99999;flex-direction:column;gap:12px;padding:40px;text-align:center;';
+    errorDiv.innerHTML = '<div style="font-size:18px;font-weight:600;">Failed to Load Dashboard Data</div><div style="font-size:13px;color:var(--text-2,#86808E);max-width:400px;">' + err.message + '</div><button onclick="location.reload()" style="margin-top:8px;padding:8px 20px;background:var(--blue,#C6B4FC);color:#fff;border:none;border-radius:6px;cursor:pointer;font-size:13px;">Retry</button>';
     document.addEventListener('DOMContentLoaded', () => document.body.appendChild(errorDiv));
     const existing = document.getElementById('data-loading-indicator');
     if (existing) existing.remove();
@@ -1162,9 +1164,9 @@ loadExternalData();
 <!-- ═══ TOPBAR ═══ -->
 <div class="topbar">
   <div class="topbar-brand">
-    <div class="topbar-logo"><img src="favicon.png" alt="HyperFusion"></div>
+    <div class="topbar-logo"><img src="brand/neox-mark-small.svg" alt=""></div>
     <div class="topbar-name">
-      <span class="topbar-title">HYPERFUSION</span>
+      <span class="topbar-title">NeoX</span>
       <span class="topbar-subtitle">GPU Market Intelligence</span>
     </div>
   </div>
@@ -1755,7 +1757,7 @@ loadExternalData();
           <div class="tco-slider-range"><span>1 yr</span><span>7 yr</span></div>
         </div>
       </div>
-      <div id="tcoPresetSources" style="display:none;margin-top:12px;padding:10px 14px;background:rgba(0,247,255,0.04);border:1px solid rgba(0,247,255,0.12);border-radius:6px;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--text-2);"></div>
+      <div id="tcoPresetSources" style="display:none;margin-top:12px;padding:10px 14px;background:rgba(167,139,250,0.04);border:1px solid rgba(167,139,250,0.12);border-radius:6px;font-family:var(--mono);font-size:10px;line-height:1.7;color:var(--text-2);"></div>
     </div>
   </div>
   <div class="kpi-strip mb" id="tcoStats"></div>
@@ -2048,8 +2050,8 @@ let DATA = {
 };
 
 const C = {
-  blue:'#4e8ff7', cyan:'#00F7FF', green:'#3ecf8e', red:'#ef6461',
-  amber:'#f0b429', purple:'#F726FF', orange:'#fb923c', pink:'#F726FF',
+  blue:'#C6B4FC', cyan:'#A78BFA', green:'#3ecf8e', red:'#ef6461',
+  amber:'#f0b429', purple:'#E879F9', orange:'#fb923c', pink:'#E879F9',
   teal:'#2dd4bf', indigo:'#818cf8', lime:'#a3e635', sky:'#38bdf8'
 };
 const CL = Object.values(C);
@@ -2062,7 +2064,7 @@ const PC = {
 };
 // Any provider not in the map (new ones appear as the pipeline adds sources)
 // gets a neutral colour rather than undefined.
-const PROVIDER_FALLBACK_COLOR = '#8a95a6';
+const PROVIDER_FALLBACK_COLOR = '#86808E';
 function provColor(name) { return PC[name] || PROVIDER_FALLBACK_COLOR; }
 
 // ── Price freshness ──────────────────────────────────────────────
@@ -2178,8 +2180,8 @@ function fmtBandwidth(sp) {
   return v != null && !isNaN(v) ? Number(v).toFixed(Number(v) < 10 ? 2 : 1).replace(/\.?0+$/, '') + ' TB/s' : null;
 }
 
-Chart.defaults.color = '#5c6980';
-Chart.defaults.borderColor = 'rgba(26,34,51,0.6)';
+Chart.defaults.color = '#9A93A8';
+Chart.defaults.borderColor = 'rgba(70,52,120,0.6)';
 Chart.defaults.font.family = "'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif";
 Chart.defaults.font.size = 11.5;
 Chart.defaults.plugins.legend.labels.boxWidth = 12;
@@ -2719,7 +2721,7 @@ function _renderRmRegion(g) {
       indexAxis: 'y', responsive: true, maintainAspectRatio: false,
       plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } },
                  tooltip: { callbacks: { label: x => x.parsed.x == null ? null : `${x.dataset.label}: $${x.parsed.x.toFixed(2)}/GPU-hr` } } },
-      scales: { x: { title: { display: true, text: '$ per GPU-hour' }, ticks: { callback: v => '$' + v }, grid: { color: 'rgba(26,34,51,0.4)' } },
+      scales: { x: { title: { display: true, text: '$ per GPU-hour' }, ticks: { callback: v => '$' + v }, grid: { color: 'rgba(70,52,120,0.4)' } },
                 y: { ticks: { font: { size: 9.5 } }, grid: { display: false } } },
     },
   });
@@ -2758,7 +2760,7 @@ function _renderRmIndex(g) {
              borderWidth: k === 'on_demand' ? 2.5 : 1.5, pointRadius: 0, borderDash: k === 'spot' ? [4, 3] : [] };
   });
   if (Object.keys(ornn).length) ds.push({ label: 'Ornn index (transactions)', data: weeks.map(w => ornn[w] ?? null), spanGaps: true,
-    borderColor: '#ffffff', backgroundColor: '#ffffff', pointRadius: 4, pointStyle: 'rectRot', borderWidth: 1, showLine: Object.keys(ornn).length > 1 });
+    borderColor: '#F2EFE9', backgroundColor: '#F2EFE9', pointRadius: 4, pointStyle: 'rectRot', borderWidth: 1, showLine: Object.keys(ornn).length > 1 });
   charts.rmIndex = new Chart(el, {
     type: 'line',
     data: { labels: weeks, datasets: ds },
@@ -2767,7 +2769,7 @@ function _renderRmIndex(g) {
       responsive: true, maintainAspectRatio: false,
       plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } },
                  tooltip: { callbacks: { label: x => x.parsed.y == null ? null : `${x.dataset.label}: $${x.parsed.y.toFixed(2)}${x.dataset._n && x.dataset._n[x.dataIndex] ? ' · ' + x.dataset._n[x.dataIndex] + ' providers' : ''}` } } },
-      scales: { y: { title: { display: true, text: '$ per GPU-hour' }, ticks: { callback: v => '$' + Number(v).toFixed(2) }, grid: { color: 'rgba(26,34,51,0.4)' } },
+      scales: { y: { title: { display: true, text: '$ per GPU-hour' }, ticks: { callback: v => '$' + Number(v).toFixed(2) }, grid: { color: 'rgba(70,52,120,0.4)' } },
                 x: { grid: { display: false }, ticks: { maxTicksLimit: 10 } } },
     },
   });
@@ -2824,7 +2826,7 @@ function _renderTermLadder(r) {
   });
   const odMed = r.on_demand && r.on_demand.median;
   if (odMed != null) datasets.push({
-    label: 'Median cloud on-demand', data: labels.map(() => odMed), borderColor: '#8a95a6',
+    label: 'Median cloud on-demand', data: labels.map(() => odMed), borderColor: '#86808E',
     borderDash: [6, 4], borderWidth: 1, pointRadius: 0, fill: false,
   });
   charts.termLadder = new Chart(el, {
@@ -2844,7 +2846,7 @@ function _renderTermLadder(r) {
         } } },
       },
       scales: {
-        y: { title: { display: true, text: '$ per GPU-hour' }, grid: { color: 'rgba(26,34,51,0.4)' },
+        y: { title: { display: true, text: '$ per GPU-hour' }, grid: { color: 'rgba(70,52,120,0.4)' },
              ticks: { callback: v => '$' + v } },
         x: { grid: { display: false }, title: { display: true, text: 'commitment length →' } },
       },
@@ -2896,7 +2898,7 @@ function _renderTermHistory(r) {
     borderColor: col, backgroundColor: col, borderWidth: 2, pointRadius: 3,
   }));
   datasets.push({ label: 'Median on-demand ($, right)', yAxisID: 'y2', data: hist.map(h => h.on_demand_median),
-    borderColor: '#8a95a6', borderDash: [5, 4], borderWidth: 1, pointRadius: 2 });
+    borderColor: '#86808E', borderDash: [5, 4], borderWidth: 1, pointRadius: 2 });
   charts.termHist = new Chart(el, {
     type: 'line',
     data: { labels: hist.map(h => h.month), datasets },
@@ -2905,7 +2907,7 @@ function _renderTermHistory(r) {
       responsive: true, maintainAspectRatio: false,
       plugins: { legend: { position: 'top', labels: { boxWidth: 10, font: { size: 10 } } } },
       scales: {
-        y: { position: 'left', title: { display: true, text: '% below same provider on-demand' }, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(26,34,51,0.4)' } },
+        y: { position: 'left', title: { display: true, text: '% below same provider on-demand' }, ticks: { callback: v => v + '%' }, grid: { color: 'rgba(70,52,120,0.4)' } },
         y2: { position: 'right', title: { display: true, text: '$ / GPU-hr' }, grid: { display: false }, ticks: { callback: v => '$' + Number(v).toFixed(2) } },
         x: { grid: { display: false } },
       },
@@ -3265,7 +3267,7 @@ function renderPriceMatrix() {
     data:{labels:mp.map(r=>r.gpu_id),datasets:[{label:'FP16 TFLOPS per $ (median price)',data:mp.map(r=>r.flops_per_dollar),
       backgroundColor:mp.map((_,i)=>CL[i%CL.length]+'70'),borderColor:mp.map((_,i)=>CL[i%CL.length]),borderWidth:1}]},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
-      scales:{x:{title:{display:true,text:'TFLOPS per $ (median price)'},grid:{color:'rgba(26,34,51,0.4)'}},y:{grid:{display:false}}}}
+      scales:{x:{title:{display:true,text:'TFLOPS per $ (median price)'},grid:{color:'rgba(70,52,120,0.4)'}},y:{grid:{display:false}}}}
   });
 
   renderCommitmentRates();
@@ -3322,7 +3324,7 @@ function renderProviderVolatility() {
         } },
       },
       scales: {
-        y: { title: { display: true, text: '% move, day over day' }, grid: { color: 'rgba(26,34,51,0.4)' },
+        y: { title: { display: true, text: '% move, day over day' }, grid: { color: 'rgba(70,52,120,0.4)' },
              ticks: { callback: v => v + '%' } },
         x: { grid: { display: false } },
       },
@@ -3406,7 +3408,7 @@ function renderCommitmentRates() {
         } },
       },
       scales: {
-        y: { title: { display: true, text: '% below on-demand' }, grid: { color: 'rgba(26,34,51,0.4)' },
+        y: { title: { display: true, text: '% below on-demand' }, grid: { color: 'rgba(70,52,120,0.4)' },
              ticks: { callback: v => v + '%' } },
         x: { grid: { display: false } },
       },
@@ -3616,7 +3618,7 @@ function renderPredictionMarkets() {
       const col = CL[i % CL.length];
       const active = g.gpu === pmSelectedGpu;
       return `<div class="decay-chip${active ? ' active' : ''}" data-pm-gpu="${g.gpu}"
-        style="${active ? `background:${col};border-color:${col};color:#0b1017;` : ''}">${g.label}</div>`;
+        style="${active ? `background:${col};border-color:${col};color:#1A1033;` : ''}">${g.label}</div>`;
     }).join('');
     picker.querySelectorAll('[data-pm-gpu]').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -3721,7 +3723,7 @@ function renderPmCurve(sel, gpus) {
         } } },
       },
       scales: {
-        y: { title: { display: true, text: '$ / GPU-hour' }, grid: { color: 'rgba(26,34,51,0.4)' } },
+        y: { title: { display: true, text: '$ / GPU-hour' }, grid: { color: 'rgba(70,52,120,0.4)' } },
         x: { grid: { display: false } },
       },
     },
@@ -3791,7 +3793,7 @@ function renderPmDistribution(sel) {
         tooltip: { callbacks: { label: x => x.parsed.y + '% chance' } },
       },
       scales: {
-        y: { title: { display: true, text: '% probability' }, grid: { color: 'rgba(26,34,51,0.4)' } },
+        y: { title: { display: true, text: '% probability' }, grid: { color: 'rgba(70,52,120,0.4)' } },
         x: { grid: { display: false }, ticks: { font: { size: 9 } } },
       },
     },
@@ -3905,7 +3907,7 @@ function updateTrendChart() {
       plugins:{legend:{position:'top',labels:{boxWidth:10,font:{size:10},filter:item=>!item.text.startsWith('_')}},
         title:{display:true,text:gpuId+' — Historical price range ($/hr)',color:C.cyan,font:{size:12}},
         tooltip:{callbacks:{label:ctx=>{const v=ctx.raw;return v!=null?ctx.dataset.label.replace(/^_/,'')+': $'+v.toFixed(2)+'/hr':'';}}}},
-      scales:{y:{title:{display:true,text:'$/hr'},grid:{color:'rgba(26,34,51,0.4)'}},x:{grid:{display:false},ticks:{maxRotation:45,font:{size:9}}}}}
+      scales:{y:{title:{display:true,text:'$/hr'},grid:{color:'rgba(70,52,120,0.4)'}},x:{grid:{display:false},ticks:{maxRotation:45,font:{size:9}}}}}
   });
   if(typeof miApplyTrendMarkers==='function')miApplyTrendMarkers();
 }
@@ -4064,7 +4066,7 @@ function renderDecayChart(){
   datasets.push({
     label:'First tracked month (100%)',
     data:[{x:0,y:100},{x:maxMonth,y:100}],
-    borderColor:'rgba(255,255,255,0.2)',
+    borderColor:'rgba(242,239,233,0.2)',
     borderWidth:1,
     borderDash:[4,4],
     fill:false,
@@ -4095,8 +4097,8 @@ function renderDecayChart(){
         }
       },
       scales:{
-        x:{type:'linear',title:{display:true,text:'Months since live tracking began ('+((chosen[0]&&chosen[0].firstPeriod)||'2026-05')+')',color:'rgba(255,255,255,0.4)',font:{size:10}},ticks:{stepSize:1},grid:{display:false}},
-        y:{title:{display:true,text:'% of first tracked month',color:'rgba(255,255,255,0.4)',font:{size:10}},grid:{color:'rgba(26,34,51,0.35)'},
+        x:{type:'linear',title:{display:true,text:'Months since live tracking began ('+((chosen[0]&&chosen[0].firstPeriod)||'2026-05')+')',color:'rgba(242,239,233,0.4)',font:{size:10}},ticks:{stepSize:1},grid:{display:false}},
+        y:{title:{display:true,text:'% of first tracked month',color:'rgba(242,239,233,0.4)',font:{size:10}},grid:{color:'rgba(70,52,120,0.35)'},
           suggestedMin:0,suggestedMax:115}
       }
     }
@@ -4185,7 +4187,7 @@ function renderMarketSupplyChart() {
         }},
       },
       scales:{
-        y:{beginAtZero:true,title:{display:true,text:'weeks from order to delivery'},grid:{color:'rgba(26,34,51,0.4)'}},
+        y:{beginAtZero:true,title:{display:true,text:'weeks from order to delivery'},grid:{color:'rgba(70,52,120,0.4)'}},
         x:{type:'linear',min:pts[0].x,max:pts[pts.length-1].x,grid:{display:false},
            title:{display:true,text:'hollow / dashed = editorial estimate (before '+EDITORIAL_BEFORE+')',font:{size:9}},
            ticks:{font:{size:9},maxRotation:45,stepSize:3,callback:v=>Number.isInteger(v)?mLabel(v):''}},
@@ -4265,7 +4267,7 @@ function updateProviderView() {
           if(!(ctx.raw[0]>0)) return kind+' · no committed or spot rate published';
           return kind+' · save up to '+((1-ctx.raw[0]/ctx.raw[1])*100).toFixed(0)+'%';}
       }}},
-      scales:{x:{title:{display:true,text:'$/hr'},grid:{color:'rgba(26,34,51,0.4)'}},y:{grid:{display:false}}}}
+      scales:{x:{title:{display:true,text:'$/hr'},grid:{color:'rgba(70,52,120,0.4)'}},y:{grid:{display:false}}}}
   });
 
   // Render cloud table
@@ -4377,7 +4379,7 @@ function renderRegionalTab() {
       borderColor:regions.map(r=>reg[r].avg_premium_pct<=0?C.green:reg[r].avg_premium_pct<20?C.amber:C.red),borderWidth:1}]},
     options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},
       tooltip:{callbacks:{label:c=>'+'+c.parsed.x.toFixed(1)+'% vs '+cheapest}}},
-      scales:{x:{title:{display:true,text:'% above cheapest region'},grid:{color:'rgba(26,34,51,0.4)'}},y:{grid:{display:false}}}}
+      scales:{x:{title:{display:true,text:'% above cheapest region'},grid:{color:'rgba(70,52,120,0.4)'}},y:{grid:{display:false}}}}
   });
 
   // Absolute $/GPU-hr per region, per SKU
@@ -4386,7 +4388,7 @@ function renderRegionalTab() {
     data:{labels:regions,datasets:gpus.map((g,i)=>({label:g,data:regions.map(r=>reg[r].gpu_pricing?.[g]??null),
       backgroundColor:CL[i]+'70',borderColor:CL[i],borderWidth:1}))},
     options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:8,font:{size:9}}}},
-      scales:{y:{title:{display:true,text:'$ / GPU-hour'},grid:{color:'rgba(26,34,51,0.4)'}},x:{grid:{display:false}}}}
+      scales:{y:{title:{display:true,text:'$ / GPU-hour'},grid:{color:'rgba(70,52,120,0.4)'}},x:{grid:{display:false}}}}
   });
 
   // Table: price + premium per SKU per region
@@ -4462,7 +4464,7 @@ function renderWorkloadsTab() {
         tooltip:{callbacks:{
           title:items=>models[items[0].dataIndex],
           label:c=>c.parsed.y==null?c.dataset.label+': no viable config':c.dataset.label+': $'+c.parsed.y.toFixed(3)+'/hr'}}},
-      scales:{y:{title:{display:true,text:'$/hr — cheapest viable config'},type:'logarithmic',grid:{color:'rgba(26,34,51,0.4)'}},
+      scales:{y:{title:{display:true,text:'$/hr — cheapest viable config'},type:'logarithmic',grid:{color:'rgba(70,52,120,0.4)'}},
         x:{grid:{display:false},ticks:{font:{size:9},maxRotation:38,minRotation:38,autoSkip:false}}}}
   });
 }
@@ -4907,7 +4909,7 @@ function renderInferenceDispersion() {
         } },
       },
       scales: {
-        x: { title: { display: true, text: '$ per 1M tokens' }, grid: { color: 'rgba(26,34,51,0.4)' } },
+        x: { title: { display: true, text: '$ per 1M tokens' }, grid: { color: 'rgba(70,52,120,0.4)' } },
         y: { grid: { display: false }, ticks: { font: { size: 10 } } },
       },
     },
@@ -4979,7 +4981,7 @@ function renderDemandTrend() {
         tooltip: { callbacks: { label: x => x.dataset.label + ': ' + fmtTokens(x.parsed.y) } },
       },
       scales: {
-        y: { title: { display: true, text: 'tokens / day' }, grid: { color: 'rgba(26,34,51,0.4)' },
+        y: { title: { display: true, text: 'tokens / day' }, grid: { color: 'rgba(70,52,120,0.4)' },
              ticks: { callback: v => fmtTokens(v) } },
         x: { grid: { display: false } },
       },
@@ -5016,8 +5018,8 @@ function renderPriceVsDemand(models) {
         } } },
       },
       scales: {
-        x: { type: 'logarithmic', title: { display: true, text: 'cheapest input $/M (log)' }, grid: { color: 'rgba(26,34,51,0.4)' } },
-        y: { type: 'logarithmic', title: { display: true, text: 'cheapest output $/M (log)' }, grid: { color: 'rgba(26,34,51,0.4)' } },
+        x: { type: 'logarithmic', title: { display: true, text: 'cheapest input $/M (log)' }, grid: { color: 'rgba(70,52,120,0.4)' } },
+        y: { type: 'logarithmic', title: { display: true, text: 'cheapest output $/M (log)' }, grid: { color: 'rgba(70,52,120,0.4)' } },
       },
     },
   });
@@ -5239,7 +5241,7 @@ function renderTcoTab() {
         if(ctx.parsed.y==null) return ctx.dataset.label+': \u2014 ('+NO_RATE_CELL_TITLE+')';
         var t=ctx.dataset._term?rows[ctx.dataIndex][ctx.dataset._term]:null;
         return ctx.dataset.label+': $'+ctx.parsed.y.toFixed(2)+'/hr'+(t?' ('+t.pct+'% off; published $'+t.rate.toFixed(2)+' vs $'+(t.base!=null?t.base.toFixed(2):'?')+' at the same providers)':'');}}}},
-      scales:{x:{grid:{display:false},ticks:{font:{size:9}}},y:{title:{display:true,text:'$/hr'},grid:{color:'rgba(26,34,51,0.4)'}}}}
+      scales:{x:{grid:{display:false},ticks:{font:{size:9}}},y:{title:{display:true,text:'$/hr'},grid:{color:'rgba(70,52,120,0.4)'}}}}
   });
 
   // ── Chart 2: Multi-GPU break-even with chip picker ──
@@ -5355,8 +5357,8 @@ function renderTcoBreakEven(){
         tooltip:{callbacks:{label:function(ctx){return ctx.dataset.label+': $'+Math.round(ctx.parsed.y).toLocaleString();}}}
       },
       scales:{
-        x:{title:{display:true,text:'Months',color:'rgba(255,255,255,0.4)',font:{size:10}},grid:{color:'rgba(26,34,51,0.2)'}},
-        y:{title:{display:true,text:'Cumulative Cost ($)',color:'rgba(255,255,255,0.4)',font:{size:10}},grid:{color:'rgba(26,34,51,0.4)'},
+        x:{title:{display:true,text:'Months',color:'rgba(242,239,233,0.4)',font:{size:10}},grid:{color:'rgba(70,52,120,0.2)'}},
+        y:{title:{display:true,text:'Cumulative Cost ($)',color:'rgba(242,239,233,0.4)',font:{size:10}},grid:{color:'rgba(70,52,120,0.4)'},
           ticks:{callback:function(v){return '$'+Math.round(v/1000)+'k';}}}
       }
     }
@@ -5410,7 +5412,7 @@ function renderTcoWaterfall(){
         }}
       },
       scales:{
-        x:{title:{display:true,text:'$/hr',color:'rgba(255,255,255,0.4)',font:{size:10}},grid:{color:'rgba(26,34,51,0.3)'}},
+        x:{title:{display:true,text:'$/hr',color:'rgba(242,239,233,0.4)',font:{size:10}},grid:{color:'rgba(70,52,120,0.3)'}},
         y:{grid:{display:false},ticks:{font:{size:10}}}
       }
     }
@@ -5453,7 +5455,7 @@ function renderEfficiencyTab() {
     charts.pwr=new Chart(document.getElementById('chartPowerCost'),{type:'bar',
       data:{labels:g,datasets:[{label:'Power + cooling ($/GPU/yr)',data:g.map(powerCost),backgroundColor:C.cyan+'70',borderColor:C.cyan,borderWidth:1}]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>'$'+c.parsed.y.toFixed(0)+'/yr · '+Number(carbon[c.label].annual_kwh_full_util||0).toLocaleString()+' kWh'}}},
-        scales:{y:{title:{display:true,text:'$ / GPU / year'},grid:{color:'rgba(26,34,51,0.4)'}},x:{grid:{display:false}}}}
+        scales:{y:{title:{display:true,text:'$ / GPU / year'},grid:{color:'rgba(70,52,120,0.4)'}},x:{grid:{display:false}}}}
     });
   }
 
@@ -5466,7 +5468,7 @@ function renderEfficiencyTab() {
         {label:'US Average (kg CO2/yr)',data:carbonGpus.map(g=>carbon[g].carbon_kg_per_year_us_avg),backgroundColor:C.red+'70',borderColor:C.red,borderWidth:1},
         {label:'EU Nordic (kg CO2/yr)',data:carbonGpus.map(g=>carbon[g].carbon_kg_per_year_eu_nordic),backgroundColor:C.green+'70',borderColor:C.green,borderWidth:1},
       ]},
-      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:8,font:{size:9}}}},scales:{y:{title:{display:true,text:'kg CO2/year'},grid:{color:'rgba(26,34,51,0.4)'}},x:{grid:{display:false}}}}
+      options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:8,font:{size:9}}}},scales:{y:{title:{display:true,text:'kg CO2/year'},grid:{color:'rgba(70,52,120,0.4)'}},x:{grid:{display:false}}}}
     });
   }
 
@@ -5479,7 +5481,7 @@ function renderEfficiencyTab() {
         {label:'PUE',data:provs.map(p=>sus.providers[p].avg_pue),type:'line',borderColor:C.amber,borderWidth:2.5,pointRadius:4,yAxisID:'y1',fill:false},
       ]},
       options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'top',labels:{boxWidth:8,font:{size:9}}}},scales:{
-        y:{title:{display:true,text:'Green Energy %'},grid:{color:'rgba(26,34,51,0.4)'},max:100},
+        y:{title:{display:true,text:'Green Energy %'},grid:{color:'rgba(70,52,120,0.4)'},max:100},
         y1:{position:'right',title:{display:true,text:'PUE'},min:1.0,max:1.25,grid:{display:false}},
         x:{grid:{display:false}}}}
     });
@@ -5944,7 +5946,7 @@ function miSrcList(sec){
 function miCurated(r){return (r&&(r.curated||r.fetched===false))?'<span class="curated-tag" title="Curated reference value with a cited source, not fetched automatically">CITED</span>':'';}
 function miToday(){return new Date().toISOString().slice(0,10);}
 const MI_TIME_SCALE=(unit)=>({type:'category',grid:{display:false},ticks:{maxRotation:0,autoSkip:true,maxTicksLimit:8,font:{size:9.5}}});
-function miAxisY(title){return {grid:{color:'rgba(26,34,51,0.4)'},title:{display:!!title,text:title||''}};}
+function miAxisY(title){return {grid:{color:'rgba(70,52,120,0.4)'},title:{display:!!title,text:title||''}};}
 
 // ── watchlist (this browser only) ──
 const MI_WATCH_KEY='gpuWatchlist';
