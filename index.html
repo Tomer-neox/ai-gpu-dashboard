@@ -1064,6 +1064,16 @@ body {
 .fresh-warn { background: var(--amber-dim); color: var(--amber); }
 .fresh-bad { background: var(--red-dim); color: var(--red); }
 .fresh-none { background: rgba(242,239,233,0.05); color: var(--text-3); }
+/* Sources tab */
+.src-pill { font-family: var(--mono); font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 3px; white-space: nowrap; letter-spacing: .04em; }
+.src-ok { background: var(--green-dim); color: var(--green); }
+.src-fail { background: var(--red-dim); color: var(--red); }
+.src-key { background: var(--amber-dim); color: var(--amber); }
+.src-na { background: rgba(242,239,233,0.06); color: var(--text-3); }
+.src-note { color: var(--text-2); font-size: 12px; max-width: 520px; }
+.src-name a { color: var(--text-0); text-decoration: none; border-bottom: 1px dotted var(--border-2); }
+.src-name a:hover { color: var(--cyan); }
+.src-feeds { color: var(--text-3); font-size: 12px; white-space: nowrap; }
 .card-hd-tools { display: flex; align-items: center; gap: 6px; margin-left: auto; flex-shrink: 0; }
 .csv-btn { font-family: var(--mono); font-size: 9px; font-weight: 700; letter-spacing: .05em; padding: 2px 7px; border-radius: 3px; border: 1px solid var(--border-1); background: transparent; color: var(--text-3); cursor: pointer; }
 .csv-btn:hover { color: var(--cyan); border-color: var(--cyan); }
@@ -1195,6 +1205,7 @@ loadExternalData();
   <div class="nav-item" data-tab="tco">TCO</div>
   <div class="nav-item" data-tab="workloads">Workloads & Fit</div>
   <div class="nav-item" data-tab="efficiency">Ops & Sustainability</div>
+  <div class="nav-item" data-tab="sources">Sources</div>
   <button class="nav-share" id="miShareBtn" title="Copy a link to exactly this view">⧉ Copy link</button>
 </div>
 
@@ -1899,6 +1910,26 @@ loadExternalData();
 </div>
 
 
+
+<!-- ── SOURCES: connection status ── -->
+<div class="tab-panel" id="tab-sources">
+  <div class="kpi-strip mb" id="srcStats"></div>
+  <div class="card mb">
+    <div class="card-hd">
+      <span class="card-hd-title">Data Connections</span>
+      <span class="card-hd-sub" id="srcConnSub">every feed the daily pipeline reads, as of its last run</span>
+      <select class="ctrl-select" id="srcFilter" style="margin-left:auto;">
+        <option value="all">All connections</option>
+        <option value="problems">Problems only</option>
+      </select>
+    </div>
+    <div class="card-bd" style="overflow-x:auto;"><div id="srcConnTable"></div></div>
+  </div>
+  <div class="card">
+    <div class="card-hd"><span class="card-hd-title">Section Freshness</span><span class="card-hd-sub">when each part of the dashboard was last refreshed, and how old its content is</span></div>
+    <div class="card-bd" style="overflow-x:auto;"><div id="srcSectionTable"></div></div>
+  </div>
+</div>
 
 <!-- ── SUPPLY & DEMAND ── -->
 <div class="tab-panel" id="tab-supply">
@@ -6482,9 +6513,122 @@ function renderRdChart(){
   const oursTxt=Object.entries(ours).map(([k,pts])=>{const [p,t]=k.split('|');const l=pts[pts.length-1];return l&&l.discount_pct!=null?`${miEsc(p)} ${miEsc(t)} ${l.discount_pct.toFixed(0)}%`:null;}).filter(Boolean);
   miSet('rdChartNote',`Weekly market discount for ${miEsc(g)} by contract length; weeks with fewer than 3 providers on either side are left out. A rising line means reserved is getting cheaper relative to on-demand.`+(oursTxt.length?`<br><b style="color:var(--text-2)">Published provider discounts today:</b> ${oursTxt.join(' · ')}`:''));
 }
+// ── Sources tab: status of every data connection ──
+// Reads only what the pipeline already records: per-section `sources` blocks,
+// per-provider price rows, and _meta.freshness. Nothing is probed from the
+// browser, so the status is as of the last pipeline run.
+const SRC_SECTION_LABELS={providers:'Cloud prices',availability:'Availability',secondary_market:'Secondary market',benchmarks:'Benchmark indices',
+  china_export:'China export',events:'Events',supply_signals:'Supply signals',capex:'Capex & financing',power:'Power',equities:'Equities',
+  reserved_market:'Reserved market',reserved_dynamics:'Reserved dynamics',sentiment:'Sentiment',prediction_markets:'Prediction markets',
+  inference:'Inference',news:'News',stocks:'Stocks',indicators:'Indicators',ai_analysis:'AI commentary',modelfit:'Workloads & fit',
+  matrix:'Price matrix',spot:'Spot & committed',historical:'Historical',summary:'Summary',tco:'TCO',sustainability:'Sustainability',
+  regional:'Regional',volatility:'Volatility',changelog:'Changelog',price_history:'Price history',term_structure:'Term structure',
+  signals:'Signals',alerts:'Alerts',anomalies:'Anomalies',specs:'GPU specs',competitive:'Competitive',supplychain:'Supply chain'};
+function srcLabel(k){return SRC_SECTION_LABELS[k]||k.replace(/_/g,' ').replace(/^./,c=>c.toUpperCase());}
+// Why a source is down decides what to do about it: a missing key is a
+// setup task, a source with no public API is not fixable here, anything else
+// is a breakage to look at.
+function srcClassify(ok,note){
+  if(ok)return 'ok';
+  const n=(note||'').toLowerCase();
+  if(/not set|not configured|secret|api[_ ]key|oauth token|client_id/.test(n))return 'key';
+  if(/not public|no documented|disabled|requires sign-in|paid api/.test(n))return 'na';
+  return 'fail';
+}
+const SRC_PILL={ok:['src-ok','OK'],fail:['src-fail','FAILING'],key:['src-key','NEEDS KEY'],na:['src-na','UNAVAILABLE']};
+function srcAgeDays(iso){if(!iso)return null;const t=new Date(String(iso).length===10?iso+'T00:00:00Z':iso);return isNaN(t)?null:Math.floor((Date.now()-t)/864e5);}
+function srcAgeText(d){return d==null?'—':d<=0?'today':d===1?'1 day ago':d+' days ago';}
+function srcCollect(){
+  const fr=(DATA._meta&&DATA._meta.freshness)||{}, rows=[], seen=new Set();
+  // 1. Provider price feeds: one row per provider.
+  const pf=new Set((fr.providers&&fr.providers.failed_sources)||[]);
+  Object.entries(DATA.providers||{}).forEach(([name,pv])=>{
+    const g=Object.values(pv.gpus||{}), stale=g.filter(x=>x&&x.stale).length;
+    const srcs=[...new Set(g.map(x=>x&&x.source).filter(Boolean))].join(', ');
+    const failed=pf.has(name)||(g.length&&stale===g.length);
+    const note=failed?(stale?`${stale} of ${g.length} prices carried forward as stale`+(g[0]&&g[0].stale_since?` since ${g[0].stale_since}`:''):'failed on the last run')
+      :`${g.length} GPU price${g.length===1?'':'s'}`+(stale?` · ${stale} stale`:'')+(srcs?` · ${srcs}`:'');
+    rows.push({name,section:'providers',state:failed?'fail':'ok',note,url:null});seen.add(name);
+  });
+  // 2. Every section that lists its own sources.
+  Object.entries(DATA).forEach(([sec,v])=>{
+    if(!v||typeof v!=='object'||!v.sources||typeof v.sources!=='object'||Array.isArray(v.sources))return;
+    Object.entries(v.sources).forEach(([name,st])=>{
+      if(!st||typeof st!=='object')return;
+      const note=st.note||(st.refreshed?'refreshed '+String(st.refreshed).slice(0,10):'');
+      rows.push({name,section:sec,state:srcClassify(!!st.ok,note),note,url:st.url||null});seen.add(name);
+    });
+  });
+  // 3. Failures the pipeline recorded for sources that have no entry above.
+  Object.entries(fr).forEach(([sec,f])=>{
+    (f&&f.failed_sources||[]).forEach(name=>{
+      if(seen.has(name))return;
+      const st=/reddit/i.test(name)?'key':'fail';
+      const note=st==='key'?'needs REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET; last values carried forward as stale'
+        :`failed on the last run`+(f.partial_runs?` · ${f.partial_runs} partial run(s) for this section`:'');
+      rows.push({name,section:sec,state:st,note,url:null});seen.add(name);
+    });
+  });
+  // 4. The language model behind the AI commentary.
+  const ai=fr.ai_analysis;
+  if(ai){
+    const d=srcAgeDays(ai.oldest_section||ai.refreshed), stuck=(ai.stale_runs||0)>0;
+    rows.push({name:'LLM (AI commentary)',section:'ai_analysis',state:stuck?'key':'ok',
+      note:stuck?`not regenerated for ${ai.stale_runs} run(s); oldest text ${srcAgeText(d)}. Set LLM_API_BASE, LLM_API_KEY and LLM_MODEL secrets.`
+        :`regenerated ${srcAgeText(d)}`,url:null});
+  }
+  const order={fail:0,key:1,na:2,ok:3};
+  rows.sort((a,b)=>order[a.state]-order[b.state]||srcLabel(a.section).localeCompare(srcLabel(b.section))||a.name.localeCompare(b.name));
+  return rows;
+}
+function renderSources(){
+  const el=document.getElementById('srcConnTable');if(!el)return;
+  const rows=srcCollect(), fr=(DATA._meta&&DATA._meta.freshness)||{};
+  const n=k=>rows.filter(r=>r.state===k).length;
+  const lastRun=DATA._meta&&DATA._meta.last_run, runAge=srcAgeDays(lastRun);
+  const runHours=lastRun?Math.round((Date.now()-new Date(lastRun))/36e5):null;
+  const okN=n('ok'), live=rows.length-n('na');
+  document.getElementById('srcStats').innerHTML=`
+    <div class="kpi ${runHours!=null&&runHours<=30?'kpi-green':'kpi-red'}"><div class="kpi-label">Last Pipeline Run</div><div class="kpi-value">${runHours==null?'—':runHours<48?runHours+'h ago':runAge+'d ago'}</div><div class="kpi-sub">${lastRun?miEsc(String(lastRun).slice(0,16).replace('T',' '))+' UTC · runs daily 06:00 UTC':'no run recorded'}</div></div>
+    <div class="kpi kpi-green"><div class="kpi-label">Connections OK</div><div class="kpi-value">${okN} / ${live}</div><div class="kpi-sub">excluding ${n('na')} with no public access</div></div>
+    <div class="kpi ${n('fail')?'kpi-red':'kpi-green'}"><div class="kpi-label">Failing</div><div class="kpi-value">${n('fail')}</div><div class="kpi-sub">${n('fail')?'last values carried forward, flagged stale':'nothing broken'}</div></div>
+    <div class="kpi ${n('key')?'kpi-amber':'kpi-green'}"><div class="kpi-label">Need a Key</div><div class="kpi-value">${n('key')}</div><div class="kpi-sub">add as GitHub Actions secrets</div></div>`;
+  const filt=document.getElementById('srcFilter').value;
+  const shown=filt==='problems'?rows.filter(r=>r.state==='fail'||r.state==='key'):rows;
+  el.innerHTML=shown.length?`<table class="dt"><thead><tr><th>Source</th><th>Feeds</th><th>Status</th><th>Detail</th></tr></thead><tbody>${
+    shown.map(r=>{const [cls,txt]=SRC_PILL[r.state];
+      const nm=r.url&&/^https?:\/\//.test(r.url)?`<a href="${miEsc(r.url)}" target="_blank" rel="noopener">${miEsc(r.name)}</a>`:miEsc(r.name);
+      return `<tr><td class="src-name">${nm}</td><td class="src-feeds">${miEsc(srcLabel(r.section))}</td><td><span class="src-pill ${cls}">${txt}</span></td><td class="src-note">${miEsc(r.note)}</td></tr>`;}).join('')
+  }</tbody></table>`:'<div class="ai-commentary-loading" style="padding:16px;">No problems on the last run.</div>';
+  document.getElementById('srcConnSub').textContent=`${rows.length} connections · ${n('fail')} failing · ${n('key')} need a key · ${n('na')} no public access`;
+
+  // Section freshness, worst first.
+  const secs=Object.entries(fr).map(([k,f])=>{
+    const ran=f.refreshed||null, content=f.content_as_of||ran, d=srcAgeDays(content);
+    const ok=f.sources_ok, tot=f.sources_total, partial=ok!=null&&tot!=null&&ok<tot;
+    let cls,txt;
+    if(!ran&&!f.auto){cls='fresh-none';txt='CURATED';}
+    else if(d==null){cls='fresh-warn';txt='UNDATED';}
+    else{cls=d<=2?'fresh-ok':d<=7?'fresh-warn':'fresh-bad';txt=d<=0?'TODAY':d+'D OLD';}
+    if(partial){cls=ok===0?'fresh-bad':(cls==='fresh-bad'?cls:'fresh-warn');txt=(ok===0?'FAILED ':'PARTIAL ')+ok+'/'+tot+' · '+txt;}
+    if(f.stale_runs&&cls==='fresh-ok')cls='fresh-warn';
+    const rank={'fresh-bad':0,'fresh-warn':1,'fresh-none':2,'fresh-ok':3}[cls];
+    return {k,f,ran,content,d,ok,tot,cls,txt,rank};
+  }).sort((a,b)=>a.rank-b.rank||(b.d??-1)-(a.d??-1)||srcLabel(a.k).localeCompare(srcLabel(b.k)));
+  document.getElementById('srcSectionTable').innerHTML=`<table class="dt"><thead><tr><th>Section</th><th>Status</th><th>Pipeline refreshed</th><th>Content as of</th><th class="r">Sources OK</th><th>Notes</th></tr></thead><tbody>${
+    secs.map(s=>{const notes=[];
+      if((s.f.failed_sources||[]).length)notes.push('failed: '+s.f.failed_sources.join(', '));
+      if(s.f.stale_runs)notes.push(s.f.stale_runs+' run(s) not refreshed');
+      if(s.f.content_as_of&&s.ran&&String(s.f.content_as_of).slice(0,10)!==String(s.ran).slice(0,10))notes.push('re-read daily; content edited by hand');
+      if(!s.f.auto)notes.push('curated, not collected by the pipeline');
+      return `<tr><td>${miEsc(srcLabel(s.k))}</td><td><span class="fresh-badge ${s.cls}">${s.txt}</span></td><td class="src-feeds">${s.ran?miEsc(String(s.ran).slice(0,10)):'—'}</td><td class="src-feeds">${s.content?miEsc(String(s.content).slice(0,10)):'—'}</td><td class="r">${s.tot!=null?`${s.ok??'?'} / ${s.tot}`:'—'}</td><td class="src-note">${miEsc(notes.join(' · '))}</td></tr>`;}).join('')
+  }</tbody></table>`;
+}
+document.getElementById('srcFilter')?.addEventListener('change',()=>{try{renderSources();}catch(e){console.error('[sources]',e);}});
+
 function renderMarketIntel(){
   const steps=[renderSignals,renderAlerts,renderUpcoming,renderAnomalies,renderAvailability,renderSupplySignals,renderCapex,renderPower,
-    renderChina,renderEquities,renderEvents,renderBenchmarks,renderSecondary,renderReservedDynamics,miApplyTrendMarkers];
+    renderChina,renderEquities,renderEvents,renderBenchmarks,renderSecondary,renderReservedDynamics,miApplyTrendMarkers,renderSources];
   steps.forEach(fn=>{try{fn();}catch(e){console.error('[market-intel]',fn.name,e);}});
   try{miTagLegacyCards();miStampFreshness();miAddCsvButtons();miInitShare();miRestoreHash();}catch(e){console.error('[market-intel] console',e);}
 }
